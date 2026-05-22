@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Makeshift Coffee | Menu</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --dark:#3b2418;
+      --coffee:#6f4e37;
+      --accent:#d4a373;
+      --cream:#f7f1eb;
+      --soft:#ead9c8;
+      --light:#fffaf5;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:var(--cream);
+      color:var(--dark);
+      overflow-x:hidden;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:999;
+      padding:14px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(59,36,24,0.9);
+      backdrop-filter:blur(10px);
+    }
+
+    .logo{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.logo img{
+  width:230px;
+  height:auto;
+  object-fit:contain;
+  transition:0.4s ease;
+}
+
+.logo img:hover{
+  transform:scale(1.03);
+  filter:drop-shadow(0 0 10px rgba(212,163,115,0.35));
+}s
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:30px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:var(--accent);
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:85vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:140px 8% 80px;
+      background:
+      linear-gradient(rgba(59,36,24,0.68), rgba(59,36,24,0.75)),
+      url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      color:white;
+    }
+
+    .hero-content{
+      max-width:850px;
+    }
+
+    .hero h1{
+      font-size:5rem;
+      line-height:1;
+      margin-bottom:25px;
+      font-family:'Cormorant Garamond', serif;
+      animation:fadeUp 1s ease;
+    }
+
+    .hero p{
+      line-height:1.9;
+      color:#f5ece5;
+      font-size:1.1rem;
+      margin-bottom:35px;
+      animation:fadeUp 1.4s ease;
+    }
+
+    .hero-buttons{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+      animation:fadeUp 1.8s ease;
+    }
+
+    .btn{
+      padding:15px 34px;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s ease;
+      display:inline-block;
+    }
+
+    .btn-primary{
+      background:var(--accent);
+      color:white;
+    }
+
+    .btn-primary:hover{
+      background:#bc8658;
+      transform:translateY(-4px);
+    }
+
+    .btn-secondary{
+      border:2px solid white;
+      color:white;
+    }
+
+    .btn-secondary:hover{
+      background:white;
+      color:var(--dark);
+    }
+
+    /* SECTION */
+
+    .section{
+      padding:100px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:3rem;
+      font-family:'Cormorant Garamond', serif;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#6b5749;
+    }
+
+    /* MENU GRID */
+
+    .menu-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:35px;
+    }
+
+    .menu-card{
+      background:white;
+      border-radius:28px;
+      overflow:hidden;
+      box-shadow:0 12px 28px rgba(0,0,0,0.08);
+      transition:0.4s ease;
+    }
+
+    .menu-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .menu-card img{
+      width:100%;
+      height:240px;
+      object-fit:cover;
+    }
+
+    .menu-content{
+      padding:30px;
+    }
+
+    .menu-content h3{
+      color:var(--coffee);
+      margin-bottom:18px;
+      font-size:1.8rem;
+    }
+
+    .menu-item{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:18px;
+      padding-bottom:14px;
+      border-bottom:1px solid #eee;
+    }
+
+    .menu-item:last-child{
+      border-bottom:none;
+    }
+
+    .item-name{
+      font-weight:600;
+    }
+
+    .item-desc{
+      font-size:0.9rem;
+      color:#7b6657;
+      margin-top:5px;
+    }
+
+    .price{
+      color:var(--accent);
+      font-weight:700;
+      white-space:nowrap;
+      margin-left:15px;
+    }
+
+    /* SPECIAL */
+
+    .special-section{
+      background:var(--soft);
+    }
+
+    .special-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .special-card{
+      background:white;
+      padding:35px;
+      border-radius:24px;
+      text-align:center;
+      box-shadow:0 10px 24px rgba(0,0,0,0.08);
+      transition:0.4s;
+    }
+
+    .special-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .special-card h3{
+      margin:20px 0 15px;
+      color:var(--coffee);
+    }
+
+    .special-card p{
+      line-height:1.8;
+      color:#675243;
+    }
+
+    .icon{
+      font-size:3rem;
+    }
+
+    /* CTA */
+
+    .cta{
+      margin-top:80px;
+      background:linear-gradient(135deg, #5b3928, #3b2418);
+      color:white;
+      padding:80px 35px;
+      text-align:center;
+      border-radius:35px;
+      box-shadow:0 18px 40px rgba(0,0,0,0.15);
+    }
+
+    .cta h2{
+      font-size:3rem;
+      margin-bottom:20px;
+      font-family:'Cormorant Garamond', serif;
+    }
+
+    .cta p{
+      max-width:700px;
+      margin:auto;
+      line-height:1.9;
+      color:#f2e8de;
+      margin-bottom:35px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:var(--dark);
+      color:#f2e8de;
+      text-align:center;
+      padding:30px;
+      margin-top:80px;
+    }
+
+    /* ANIMATION */
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:18px;
+      }
+
+      .hero h1{
+        font-size:3.5rem;
+      }
+
+      .section-title h2{
+        font-size:2.3rem;
+      }
+
+      .cta h2{
+        font-size:2.2rem;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">
+      <div class="logo">
+        <img src="94fb75ec-c8bf-45c1-b6ca-49fb404de571.png" alt="Makeshift Coffee Logo">
+    </div>
+
+    <ul>
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="customisation menu.html">customisation menu</a></li>
+        <li><a href="about us.html">About us</a></li>
+        <li><a href="Events.html">events</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>Comfort Served Daily ☕</h1>
+
+      <p>
+        Explore handcrafted hot drinks, refreshing cold brews,
+        buttery pastries, and desserts designed to turn every coffee run
+        into a tiny escape wrapped in warmth and sweetness.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="#" class="btn btn-primary">
+          View Drinks
+        </a>
+
+        <a href="#" class="btn btn-secondary">
+          Explore Desserts
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- HOT DRINKS -->
+
+  <section class="section">
+
+    <div class="section-title">
+      <h2>Hot Beverages</h2>
+      <p>Rich aromas, smooth textures, and slow café comfort.</p>
+    </div>
+
+    <div class="menu-grid">
+
+      <div class="menu-card">
+
+        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=1200&auto=format&fit=crop" alt="Hot Coffee">
+
+        <div class="menu-content">
+
+          <h3>Classic Coffee Bar</h3>
+
+          <div class="menu-item">
+
+            <div>
+              <div class="item-name">Signature Latte</div>
+              <div class="item-desc">
+                Smooth espresso with creamy steamed milk.
+              </div>
+            </div>
+
+            <div class="price">£4.20</div>
+
+          </div>
+
+          <div class="menu-item">
+
+            <div>
+              <div class="item-name">Hazelnut Mocha</div>
+              <div class="item-desc">
+                Chocolate espresso with toasted hazelnut flavour.
+              </div>
+            </div>
+
+            <div class="price">£4.80</div>
+
+          </div>
+
+          <div class="menu-item">
+
+            <div>
+              <div class="item-name">Maple Cinnamon Cappuccino</div>
+              <div class="item-desc">
+                Warm maple sweetness with cinnamon foam.
+              </div>
+            </div>
+
+            <div class="price">£5.00</div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="menu-card">
+
+        <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1200&auto=format&fit=crop" alt="Tea">
+
+        <div class="menu-content">
+
+          <h3>Tea & Comfort Drinks</h3>
+
+          <div class="menu-item">
+
+            <div>
+              <div class="item-name">Vanilla Chai Latte</div>
+              <div class="item-desc">
+                Spiced chai tea with creamy vanilla warmth.
+              </div>
+            </div>
+
+            <div class="price">£4.50</div>
+
+          </div>
+
+          <div class="menu-item">
+
+            <div>
+              <div class="item-name">Honey Lavender Tea</div>
+              <div class="item-desc">
+                Floral notes with calming honey sweetness.
+              </div>
+            </div>
+
+            <div class="price">£3.90</div>
+
+          </div>
+
+          <div class="menu-item">
+
+            <div>
+              <div class="item-name">Hot Chocolate Cloud</div>
+              <div class="item-desc">
+                Rich chocolate topped with whipped cream.
+              </div>
+            </div>
+
+            <div class="price">£4.60</div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- COLD DRINKS -->
+
+  <section class="section special-section">
+
+    <div class="section-title">
+      <h2>Cold Beverages</h2>
+      <p>Refreshing blends crafted for calm afternoons and summer moods.</p>
+    </div>
+
+    <div class="menu-grid">
+
+      <div class="menu-card">
+
+        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=1200&auto=format&fit=crop" alt="Cold Brew">
+
+        <div class="menu-content">
+
+          <h3>Cold Brew Creations</h3>
+
+          <div class="menu-item">
+
+            <div>
+              <div class="item-name">Vanilla Cream Cold Brew</div>
+              <div class="item-desc">
+                Silky cold brew topped with sweet vanilla foam.
+              </div>
+            </div>
+
+            <div class="price">£4.90</div>
+
+          </div>
+
+          <div class="menu-item">
+
+            <div>
+              <div class="item-name">Caramel Iced Latte</div>
+              <div class="item-desc">
+                Espresso, milk, and golden caramel drizzle.
+              </div>
+            </div>
+
+            <div class="price">£4.70</div>
+
+          </div>
+
+          <div class="menu-item">
+
+            <div>
+              <div class="item-name">Mocha Frost</div>
+              <div class="item-desc">
+                Chocolate blended iced coffee with whipped topping.
+              </div>
+            </div>
+
+            <div class="price">£5.20</div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="menu-card">
+
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=1200&auto=format&fit=crop" alt="Refreshers">
+
+        <div class="menu-content">
+
+          <h3>Refreshers & Coolers</h3>
+
+          <div class="menu-item">
+
+            <div>
+              <div class="item-name">Berry Hibiscus Refresher</div>
+              <div class="item-desc">
+                Fruity iced tea with berry sweetness.
+              </div>
+            </div>
+
+            <div class="price">£4.40</div>
+
+          </div>
+
+          <div class="menu-item">
+
+            <div>
+              <div class="item-name">Peach Citrus Cooler</div>
+              <div class="item-desc">
+                Chilled peach and citrus fusion.
+              </div>
+            </div>
+
+            <div class="price">£4.10</div>
+
+          </div>
+
+          <div class="menu-item">
+
+            <div>
+              <div class="item-name">Lavender Lemon Sparkler</div>
+              <div class="item-desc">
+                Floral sparkling lemonade with calming tones.
+              </div>
+            </div>
+
+            <div class="price">£4.60</div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PASTRIES -->
+
+  <section class="section">
+
+    <div class="section-title">
+      <h2>Pastries & Desserts</h2>
+      <p>Fresh baked comfort with soft buttery chaos in every bite.</p>
+    </div>
+
+    <div class="menu-grid">
+
+      <div class="menu-card">
+
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1200&auto=format&fit=crop" alt="Pastries">
+
+        <div class="menu-content">
+
+          <h3>Fresh Pastries</h3>
+
+          <div class="menu-item">
+
+            <div>
+              <div class="item-name">Butter Croissant</div>
+              <div class="item-desc">
+                Flaky golden pastry baked fresh daily.
+              </div>
+            </div>
+
+            <div class="price">£2.90</div>
+
+          </div>
+
+          <div class="menu-item">
+
+            <div>
+              <div class="item-name">Cinnamon Swirl</div>
+              <div class="item-desc">
+                Soft pastry layered with cinnamon sugar.
+              </div>
+            </div>
+
+            <div class="price">£3.40</div>
+
+          </div>
+
+          <div class="menu-item">
+
+            <div>
+              <div class="item-name">Chocolate Almond Danish</div>
+              <div class="item-desc">
+                Rich chocolate with toasted almond topping.
+              </div>
+            </div>
+
+            <div class="price">£3.80</div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="menu-card">
+
+        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=1200&auto=format&fit=crop" alt="Desserts">
+
+        <div class="menu-content">
+
+          <h3>Dessert Bar</h3>
+
+          <div class="menu-item">
+
+            <div>
+              <div class="item-name">Triple Chocolate Cake</div>
+              <div class="item-desc">
+                Deep chocolate sponge with creamy frosting.
+              </div>
+            </div>
+
+            <div class="price">£5.50</div>
+
+          </div>
+
+          <div class="menu-item">
+
+            <div>
+              <div class="item-name">Vanilla Cheesecake</div>
+              <div class="item-desc">
+                Smooth vanilla filling with biscuit crust.
+              </div>
+            </div>
+
+            <div class="price">£5.20</div>
+
+          </div>
+
+          <div class="menu-item">
+
+            <div>
+              <div class="item-name">Caramel Brownie Stack</div>
+              <div class="item-desc">
+                Fudgy brownie layered with caramel drizzle.
+              </div>
+            </div>
+
+            <div class="price">£4.90</div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SPECIALS -->
+
+  <section class="section special-section">
+
+    <div class="section-title">
+      <h2>Makeshift Specials</h2>
+      <p>Signature creations customers keep coming back for.</p>
+    </div>
+
+    <div class="special-grid">
+
+      <div class="special-card">
+
+        <div class="icon">☕</div>
+
+        <h3>Custom Coffee Lab</h3>
+
+        <p>
+          Mix flavours, syrups, toppings, and milk choices
+          to build your perfect personalised coffee.
+        </p>
+
+      </div>
+
+      <div class="special-card">
+
+        <div class="icon">🍰</div>
+
+        <h3>Dessert Pairings</h3>
+
+        <p>
+          Recommended pastries and desserts paired perfectly
+          with your chosen hot or iced drink.
+        </p>
+
+      </div>
+
+      <div class="special-card">
+
+        <div class="icon">🌙</div>
+
+        <h3>Late Night Comfort</h3>
+
+        <p>
+          Relaxing evening drinks and soft desserts crafted
+          for peaceful café nights.
+        </p>
+
+      </div>
+
+      <div class="special-card">
+
+        <div class="icon">✨</div>
+
+        <h3>Seasonal Creations</h3>
+
+        <p>
+          Limited flavour combinations inspired by cozy seasons,
+          changing moods, and café creativity.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+
+    <div class="cta">
+
+      <h2>Find Your Perfect Comfort Order</h2>
+
+      <p>
+        Whether you're craving a calming latte, a chilled refresher,
+        or a buttery pastry beside rainy windows, Makeshift Coffee
+        has a little corner of comfort waiting for you.
+      </p>
+
+      <a href="#" class="btn btn-primary">
+        Start Your Order
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <p>
+      © 2026 Makeshift Coffee • Fresh brews & warm desserts daily ☕
+    </p>
+  </footer>
+
+</body>
+</html>

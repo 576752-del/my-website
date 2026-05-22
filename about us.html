@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Makeshift Coffee | About Us</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --dark:#3b2418;
+      --coffee:#6f4e37;
+      --accent:#d4a373;
+      --cream:#f6f1eb;
+      --soft:#ead9c8;
+      --light:#fffaf5;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:var(--cream);
+      color:var(--dark);
+      overflow-x:hidden;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    /* NAVIGATION */
+
+    nav{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:999;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(59,36,24,0.9);
+      backdrop-filter:blur(10px);
+    }
+
+    .logo{
+      color:white;
+      font-size:2rem;
+      font-weight:700;
+    }
+
+    .logo span{
+      color:var(--accent);
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:30px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s ease;
+    }
+
+    nav ul li a:hover{
+      color:var(--accent);
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:90vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:140px 8% 80px;
+      background:
+      linear-gradient(rgba(59,36,24,0.68), rgba(59,36,24,0.75)),
+      url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      color:white;
+    }
+
+    .hero-content{
+      max-width:850px;
+    }
+
+    .hero h1{
+      font-size:5rem;
+      line-height:1;
+      margin-bottom:25px;
+      font-family:'Cormorant Garamond', serif;
+      animation:fadeUp 1s ease;
+    }
+
+    .hero p{
+      font-size:1.15rem;
+      line-height:1.9;
+      color:#f3ebe4;
+      margin-bottom:35px;
+      animation:fadeUp 1.5s ease;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:15px 35px;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s ease;
+    }
+
+    .btn-primary{
+      background:var(--accent);
+      color:white;
+    }
+
+    .btn-primary:hover{
+      background:#bc8759;
+      transform:translateY(-4px);
+    }
+
+    /* SECTION */
+
+    .section{
+      padding:100px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:3rem;
+      font-family:'Cormorant Garamond', serif;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#6b5749;
+    }
+
+    /* STORY */
+
+    .story{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:45px;
+      align-items:center;
+    }
+
+    .story img{
+      width:100%;
+      border-radius:30px;
+      box-shadow:0 15px 35px rgba(0,0,0,0.12);
+    }
+
+    .story-text h3{
+      font-size:2.2rem;
+      margin-bottom:20px;
+      color:var(--coffee);
+    }
+
+    .story-text p{
+      line-height:1.9;
+      margin-bottom:20px;
+      color:#5f4a3a;
+    }
+
+    /* TIMELINE */
+
+    .timeline-section{
+      background:var(--soft);
+    }
+
+    .timeline{
+      max-width:900px;
+      margin:auto;
+      position:relative;
+    }
+
+    .timeline::before{
+      content:'';
+      position:absolute;
+      left:50%;
+      top:0;
+      width:4px;
+      height:100%;
+      background:var(--accent);
+      transform:translateX(-50%);
+    }
+
+    .timeline-item{
+      width:50%;
+      padding:30px;
+      position:relative;
+    }
+
+    .timeline-item:nth-child(odd){
+      left:0;
+      text-align:right;
+    }
+
+    .timeline-item:nth-child(even){
+      left:50%;
+    }
+
+    .timeline-content{
+      background:white;
+      padding:30px;
+      border-radius:25px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .timeline-content h3{
+      margin-bottom:15px;
+      color:var(--coffee);
+    }
+
+    .timeline-content p{
+      line-height:1.8;
+      color:#634d3e;
+    }
+
+    /* BEANS SECTION */
+
+    .beans-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .bean-card{
+      background:white;
+      border-radius:25px;
+      overflow:hidden;
+      box-shadow:0 12px 28px rgba(0,0,0,0.08);
+      transition:0.4s ease;
+    }
+
+    .bean-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .bean-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .bean-content{
+      padding:28px;
+    }
+
+    .bean-content h3{
+      margin-bottom:15px;
+      color:var(--coffee);
+    }
+
+    .bean-content p{
+      line-height:1.8;
+      color:#675142;
+    }
+
+    /* VALUES */
+
+    .values-section{
+      background:var(--soft);
+    }
+
+    .values-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .value-card{
+      background:white;
+      padding:35px;
+      border-radius:24px;
+      text-align:center;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      transition:0.4s ease;
+    }
+
+    .value-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .icon{
+      font-size:3rem;
+    }
+
+    .value-card h3{
+      margin:20px 0 15px;
+      color:var(--coffee);
+    }
+
+    .value-card p{
+      line-height:1.8;
+      color:#685344;
+    }
+
+    /* CTA */
+
+    .cta{
+      background:linear-gradient(135deg, #5b3928, #3b2418);
+      color:white;
+      text-align:center;
+      padding:80px 35px;
+      border-radius:35px;
+      margin-top:80px;
+      box-shadow:0 18px 40px rgba(0,0,0,0.15);
+    }
+
+    .cta h2{
+      font-size:3rem;
+      margin-bottom:20px;
+      font-family:'Cormorant Garamond', serif;
+    }
+
+    .cta p{
+      max-width:720px;
+      margin:auto;
+      line-height:1.9;
+      color:#f2e8de;
+      margin-bottom:35px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:var(--dark);
+      color:#f2e8de;
+      text-align:center;
+      padding:30px;
+      margin-top:80px;
+    }
+
+    /* ANIMATION */
+
+    @keyframes fadeUp{
+
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* MOBILE */
+
+    @media(max-width:900px){
+
+      .timeline::before{
+        left:20px;
+      }
+
+      .timeline-item{
+        width:100%;
+        padding-left:60px;
+        padding-right:0;
+        left:0 !important;
+        text-align:left !important;
+      }
+    }
+
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:18px;
+      }
+
+      .hero h1{
+        font-size:3.5rem;
+      }
+
+      .section-title h2{
+        font-size:2.3rem;
+      }
+
+      .cta h2{
+        font-size:2.3rem;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <nav>
+
+    <div class="logo">
+      <img src="94fb75ec-c8bf-45c1-b6ca-49fb404de571.png" alt="Makeshift Coffee Logo">
+    </div>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">customisation menu</a></li>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">events</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>The Story Behind Makeshift Coffee ☕</h1>
+
+      <p>
+        Makeshift Coffee started as a simple idea built from late-night conversations,
+        homemade brews, and a dream of creating a calm place where people could slow down,
+        feel welcomed, and build connections one cup at a time.
+      </p>
+
+      <a href="#" class="btn btn-primary">
+        Discover Our Journey
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- STORY -->
+
+  <section class="section">
+
+    <div class="section-title">
+      <h2>How It All Began</h2>
+      <p>Every café has a menu. Ours started with a feeling.</p>
+    </div>
+
+    <div class="story">
+
+      <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=1200&auto=format&fit=crop" alt="Coffee Shop">
+
+      <div class="story-text">
+
+        <h3>From Late Nights To A Living Dream</h3>
+
+        <p>
+          Makeshift Coffee was born from long evenings spent experimenting with coffee flavours
+          at home while talking about life, creativity, and community. The idea wasn't just
+          to open another coffee shop. It was to build a place that felt comforting the second
+          someone walked through the door.
+        </p>
+
+        <p>
+          The name “Makeshift” came from those early moments. Coffee experiments made with
+          borrowed equipment, handwritten recipes, and improvised flavour combinations that somehow
+          became unforgettable.
+        </p>
+
+        <p>
+          Over time, those small homemade ideas evolved into a café designed around customisation,
+          calm atmospheres, and genuine customer connection.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TIMELINE -->
+
+  <section class="section timeline-section">
+
+    <div class="section-title">
+      <h2>Our Journey</h2>
+      <p>A timeline brewed slowly over years of passion and creativity.</p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+
+        <div class="timeline-content">
+
+          <h3>2022 • The First Experiments</h3>
+
+          <p>
+            Homemade coffee blends, flavour testing, and late-night recipe ideas
+            slowly shaped the vision for Makeshift Coffee.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="timeline-item">
+
+        <div class="timeline-content">
+
+          <h3>2023 • Building The Concept</h3>
+
+          <p>
+            The focus shifted toward creating a café experience built around
+            personalised flavours, relaxing energy, and community events.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="timeline-item">
+
+        <div class="timeline-content">
+
+          <h3>2024 • Bean Sourcing & Partnerships</h3>
+
+          <p>
+            Relationships with ethical coffee farms and international suppliers
+            helped shape the unique flavour identity of the café.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="timeline-item">
+
+        <div class="timeline-content">
+
+          <h3>2025 • Makeshift Coffee Opens</h3>
+
+          <p>
+            The dream became reality with handcrafted drinks, custom flavour labs,
+            community events, and warm café comfort.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- BEANS -->
+
+  <section class="section">
+
+    <div class="section-title">
+      <h2>Where Our Beans Come From</h2>
+      <p>Carefully sourced from regions known for rich flavour and ethical farming.</p>
+    </div>
+
+    <div class="beans-grid">
+
+      <div class="bean-card">
+
+        <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=1200&auto=format&fit=crop" alt="Colombian Coffee">
+
+        <div class="bean-content">
+
+          <h3>Colombia 🇨🇴</h3>
+
+          <p>
+            Smooth and balanced beans with chocolate undertones and gentle acidity.
+            Perfect for our signature espresso blends.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="bean-card">
+
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1200&auto=format&fit=crop" alt="Ethiopian Coffee">
+
+        <div class="bean-content">
+
+          <h3>Ethiopia 🇪🇹</h3>
+
+          <p>
+            Floral aromas and fruity tasting notes that bring brightness and
+            complexity to our lighter roast creations.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="bean-card">
+
+        <img src="https://images.unsplash.com/photo-1459755486867-b55449bb39ff?q=80&w=1200&auto=format&fit=crop" alt="Brazilian Coffee">
+
+        <div class="bean-content">
+
+          <h3>Brazil 🇧🇷</h3>
+
+          <p>
+            Nutty, rich, and full-bodied beans used for comforting darker roasts
+            and creamy café favourites.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- VALUES -->
+
+  <section class="section values-section">
+
+    <div class="section-title">
+      <h2>What We Believe In</h2>
+      <p>The heart behind every drink, event, and conversation.</p>
+    </div>
+
+    <div class="values-grid">
+
+      <div class="value-card">
+
+        <div class="icon">☕</div>
+
+        <h3>Quality First</h3>
+
+        <p>
+          Every coffee is crafted with carefully sourced beans and flavour combinations
+          designed to feel memorable and comforting.
+        </p>
+
+      </div>
+
+      <div class="value-card">
+
+        <div class="icon">🤝</div>
+
+        <h3>Community</h3>
+
+        <p>
+          Makeshift Coffee exists to bring people together through shared experiences,
+          conversations, and welcoming spaces.
+        </p>
+
+      </div>
+
+      <div class="value-card">
+
+        <div class="icon">✨</div>
+
+        <h3>Creativity</h3>
+
+        <p>
+          Custom flavour creation and experimentation are part of the café’s identity.
+          Coffee becomes personal here.
+        </p>
+
+      </div>
+
+      <div class="value-card">
+
+        <div class="icon">🌙</div>
+
+        <h3>Comfort</h3>
+
+        <p>
+          Warm lighting, relaxing music, and calm energy help turn ordinary café visits
+          into peaceful little escapes.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+
+    <div class="cta">
+
+      <h2>Every Cup Has A Story</h2>
+
+      <p>
+        Makeshift Coffee is built from passion, experimentation, and the belief
+        that coffee can bring comfort, creativity, and connection into everyday life.
+      </p>
+
+      <a href="#" class="btn btn-primary">
+        Visit Makeshift Coffee
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <p>
+      © 2026 Makeshift Coffee • Built from passion, brewed with purpose ☕
+    </p>
+  </footer>
+
+</body>
+</html>

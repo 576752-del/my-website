@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Makeshift Coffee | Customisation Lab</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --dark:#3b2418;
+      --coffee:#6f4e37;
+      --cream:#f7f1ea;
+      --soft:#e7d6c3;
+      --accent:#d4a373;
+      --light:#fffaf5;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:var(--cream);
+      color:var(--dark);
+      overflow-x:hidden;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:999;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(59,36,24,0.9);
+      backdrop-filter:blur(10px);
+    }
+
+    .logo{
+      color:white;
+      font-size:2rem;
+      font-weight:700;
+    }
+
+    .logo span{
+      color:var(--accent);
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:30px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:var(--accent);
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:130px 8% 80px;
+      background:
+      linear-gradient(rgba(59,36,24,0.65), rgba(59,36,24,0.7)),
+      url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      color:white;
+    }
+
+    .hero-content{
+      max-width:850px;
+    }
+
+    .hero h1{
+      font-size:5rem;
+      line-height:1;
+      margin-bottom:25px;
+      font-family:'Cormorant Garamond', serif;
+      animation:fadeUp 1s ease;
+    }
+
+    .hero p{
+      line-height:1.9;
+      font-size:1.15rem;
+      color:#f5ece4;
+      margin-bottom:35px;
+      animation:fadeUp 1.4s ease;
+    }
+
+    .hero-buttons{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+      animation:fadeUp 1.8s ease;
+    }
+
+    .btn{
+      padding:15px 32px;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s ease;
+      display:inline-block;
+    }
+
+    .btn-primary{
+      background:var(--accent);
+      color:white;
+    }
+
+    .btn-primary:hover{
+      background:#bb8657;
+      transform:translateY(-4px);
+    }
+
+    .btn-secondary{
+      border:2px solid white;
+      color:white;
+    }
+
+    .btn-secondary:hover{
+      background:white;
+      color:var(--dark);
+    }
+
+    /* SECTION */
+
+    .section{
+      padding:100px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:3rem;
+      font-family:'Cormorant Garamond', serif;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#6a5648;
+    }
+
+    /* CUSTOM BUILDER */
+
+    .builder{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(300px,1fr));
+      gap:35px;
+    }
+
+    .builder-card{
+      background:white;
+      padding:35px;
+      border-radius:25px;
+      box-shadow:0 12px 30px rgba(0,0,0,0.08);
+      transition:0.4s ease;
+    }
+
+    .builder-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .builder-card h3{
+      color:var(--coffee);
+      margin-bottom:20px;
+      font-size:1.7rem;
+    }
+
+    .flavour-tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:15px;
+    }
+
+    .tag{
+      padding:10px 16px;
+      background:var(--soft);
+      border-radius:30px;
+      font-size:0.95rem;
+      color:var(--dark);
+      transition:0.3s;
+      cursor:pointer;
+    }
+
+    .tag:hover{
+      background:var(--accent);
+      color:white;
+    }
+
+    /* MIX IDEAS */
+
+    .mix-section{
+      background:var(--soft);
+    }
+
+    .mix-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .mix-card{
+      background:white;
+      border-radius:25px;
+      overflow:hidden;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      transition:0.4s ease;
+    }
+
+    .mix-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .mix-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .mix-content{
+      padding:25px;
+    }
+
+    .mix-content h3{
+      color:var(--coffee);
+      margin-bottom:15px;
+    }
+
+    .mix-content p{
+      line-height:1.7;
+      color:#654f40;
+      margin-bottom:20px;
+    }
+
+    /* SAMPLE SECTION */
+
+    .sample-box{
+      background:linear-gradient(135deg, #5b3928, #3b2418);
+      color:white;
+      padding:70px 35px;
+      border-radius:35px;
+      text-align:center;
+      margin-top:80px;
+      box-shadow:0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .sample-box h2{
+      font-size:3rem;
+      font-family:'Cormorant Garamond', serif;
+      margin-bottom:20px;
+    }
+
+    .sample-box p{
+      max-width:700px;
+      margin:auto;
+      line-height:1.9;
+      color:#f2e7de;
+      margin-bottom:35px;
+    }
+
+    .sample-btn{
+      background:var(--accent);
+      color:white;
+      padding:16px 40px;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s ease;
+      display:inline-block;
+    }
+
+    .sample-btn:hover{
+      background:#bb8657;
+      transform:scale(1.05);
+    }
+
+    /* DISCOVER */
+
+    .discover-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .discover-card{
+      background:white;
+      padding:30px;
+      border-radius:22px;
+      box-shadow:0 8px 22px rgba(0,0,0,0.08);
+      transition:0.4s;
+    }
+
+    .discover-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .discover-card h3{
+      margin-bottom:15px;
+      color:var(--coffee);
+    }
+
+    .discover-card p{
+      color:#675242;
+      line-height:1.8;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:var(--dark);
+      color:#f2e7de;
+      text-align:center;
+      padding:30px;
+      margin-top:80px;
+    }
+
+    /* ANIMATION */
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:18px;
+      }
+
+      .hero h1{
+        font-size:3.5rem;
+      }
+
+      .section-title h2{
+        font-size:2.3rem;
+      }
+
+      .sample-box h2{
+        font-size:2.2rem;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">
+      <img src="94fb75ec-c8bf-45c1-b6ca-49fb404de571.png" alt="Makeshift Coffee Logo">
+    </div>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">customisation menu</a></li>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">events</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>Create Coffee That Feels Like You ☕</h1>
+
+      <p>
+        Blend flavours, explore calming combinations, and craft a coffee
+        experience tailored entirely to your taste. Makeshift Coffee turns
+        customisation into a warm little adventure wrapped in espresso steam.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#" class="btn btn-primary">Start Mixing</a>
+        <a href="#" class="btn btn-secondary">Discover New Flavours</a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CUSTOM BUILDER -->
+
+  <section class="section">
+
+    <div class="section-title">
+      <h2>Build Your Personal Blend</h2>
+      <p>Choose flavours, textures, and moods to create your perfect cup.</p>
+    </div>
+
+    <div class="builder">
+
+      <div class="builder-card">
+
+        <h3>Choose Your Base</h3>
+
+        <div class="flavour-tags">
+          <div class="tag">Dark Roast</div>
+          <div class="tag">Espresso</div>
+          <div class="tag">Cold Brew</div>
+          <div class="tag">Latte</div>
+          <div class="tag">Mocha</div>
+        </div>
+
+      </div>
+
+      <div class="builder-card">
+
+        <h3>Add Your Flavours</h3>
+
+        <div class="flavour-tags">
+          <div class="tag">Vanilla</div>
+          <div class="tag">Hazelnut</div>
+          <div class="tag">Caramel</div>
+          <div class="tag">Cinnamon</div>
+          <div class="tag">Maple</div>
+          <div class="tag">Lavender</div>
+        </div>
+
+      </div>
+
+      <div class="builder-card">
+
+        <h3>Finish The Experience</h3>
+
+        <div class="flavour-tags">
+          <div class="tag">Oat Milk</div>
+          <div class="tag">Cream Foam</div>
+          <div class="tag">Chocolate Dust</div>
+          <div class="tag">Whipped Cream</div>
+          <div class="tag">Honey Drizzle</div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- MIX IDEAS -->
+
+  <section class="section mix-section">
+
+    <div class="section-title">
+      <h2>Flavour Discovery Lab</h2>
+      <p>Explore handcrafted combinations and uncover new favourites.</p>
+    </div>
+
+    <div class="mix-grid">
+
+      <div class="mix-card">
+
+        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=1200&auto=format&fit=crop" alt="Coffee">
+
+        <div class="mix-content">
+          <h3>Golden Maple Drift</h3>
+
+          <p>
+            Maple syrup + cinnamon foam + dark roast espresso.
+            A warm campfire wrapped inside velvet coffee clouds.
+          </p>
+
+          <a href="#" class="btn btn-primary">Try This Mix</a>
+        </div>
+
+      </div>
+
+      <div class="mix-card">
+
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop" alt="Coffee">
+
+        <div class="mix-content">
+          <h3>Velvet Moon Latte</h3>
+
+          <p>
+            Vanilla + lavender + oat milk latte.
+            Smooth, calming, and built for slow rainy afternoons.
+          </p>
+
+          <a href="#" class="btn btn-primary">Try This Mix</a>
+        </div>
+
+      </div>
+
+      <div class="mix-card">
+
+        <img src="https://images.unsplash.com/photo-1509785307050-d4066910ec1e?q=80&w=1200&auto=format&fit=crop" alt="Coffee">
+
+        <div class="mix-content">
+          <h3>Hazelnut Ember</h3>
+
+          <p>
+            Hazelnut + caramel drizzle + mocha base.
+            Sweet, smoky, and dangerously comforting.
+          </p>
+
+          <a href="#" class="btn btn-primary">Try This Mix</a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- DISCOVER -->
+
+  <section class="section">
+
+    <div class="section-title">
+      <h2>Discover Unexpected Pairings</h2>
+      <p>Our flavour engine helps customers uncover new coffee personalities.</p>
+    </div>
+
+    <div class="discover-grid">
+
+      <div class="discover-card">
+        <h3>🌙 Calm & Creamy</h3>
+
+        <p>
+          Vanilla, oat milk, and soft caramel tones for customers who enjoy
+          peaceful café energy and smooth flavours.
+        </p>
+      </div>
+
+      <div class="discover-card">
+        <h3>🔥 Bold & Smoky</h3>
+
+        <p>
+          Cinnamon spice, dark roast espresso, and maple undertones designed
+          for deeper flavour lovers.
+        </p>
+      </div>
+
+      <div class="discover-card">
+        <h3>🍯 Sweet & Warm</h3>
+
+        <p>
+          Honey drizzle, hazelnut cream, and mocha textures blended into
+          dessert-inspired comfort coffee.
+        </p>
+      </div>
+
+      <div class="discover-card">
+        <h3>🌿 Floral & Soft</h3>
+
+        <p>
+          Lavender foam and light vanilla cold brew combinations crafted
+          for a gentle, relaxing finish.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- SAMPLE BUTTON -->
+
+    <div class="sample-box">
+
+      <h2>Not Sure Yet?</h2>
+
+      <p>
+        Every customer deserves the perfect blend. Request a free flavour sample
+        before ordering your full drink and explore your custom creation with zero pressure.
+      </p>
+
+      <a href="#" class="sample-btn">
+        Claim Free Sample
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <p>
+      © 2026 Makeshift Coffee • Brewing comfort one custom cup at a time ☕
+    </p>
+  </footer>
+
+</body>
+</html>
